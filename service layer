@@ -1,0 +1,26 @@
+import org.springframework.stereotype.Service;
+import java.util.Optional;
+
+@Service
+public class DeliveryService {
+
+    private final DeliveryRepository repository;
+
+    public DeliveryService(DeliveryRepository repository) {
+        this.repository = repository;
+    }
+
+    public Delivery addDelivery(Delivery delivery) {
+        if (delivery.getDeliveryId() == null) {
+            throw new IllegalArgumentException("Delivery ID must not be null");
+        }
+        return repository.save(delivery);
+    }
+
+    public void deleteDelivery(Long id) {
+        if (!repository.existsById(id)) {
+            throw new IllegalArgumentException("Delivery with ID " + id + " not found");
+        }
+        repository.deleteById(id);
+    }
+}

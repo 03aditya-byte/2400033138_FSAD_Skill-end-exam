@@ -1,0 +1,27 @@
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/deliveries")
+public class DeliveryController {
+
+    private final DeliveryService service;
+
+    public DeliveryController(DeliveryService service) {
+        this.service = service;
+    }
+
+    // POST: Add Delivery
+    @PostMapping
+    public ResponseEntity<Delivery> addDelivery(@RequestBody Delivery delivery) {
+        Delivery saved = service.addDelivery(delivery);
+        return ResponseEntity.ok(saved);
+    }
+
+    // DELETE: Remove Delivery by ID
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteDelivery(@PathVariable Long id) {
+        service.deleteDelivery(id);
+        return ResponseEntity.ok("Delivery with ID " + id + " deleted successfully.");
+    }
+}
